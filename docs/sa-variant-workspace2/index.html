@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starter App Embed Example</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/addsearch-search-ui@0.10/dist/addsearch-search-ui.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/addsearch-js-client@1.2/dist/addsearch-js-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/addsearch-search-ui@0.10/dist/addsearch-search-ui.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+</head>
+<body>
+<!-- Intentionally empty page. The app bundle is loaded via script tag below. -->
+
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var siteKey = params.get('site_key') || params.get('siteKey') || '';
+    var mode = params.get('mode') || '';
+
+    // Local output after running: npm run build:bundle
+    // For production CDN, replace with your hosted URL.
+    var bundleUrl = './dist-embed/starter-app.bundle.js';
+
+    var src = bundleUrl;
+    var query = [];
+    if (siteKey) {
+      query.push('site_key=' + encodeURIComponent(siteKey));
+    }
+    if (mode) {
+      query.push('mode=' + encodeURIComponent(mode));
+    }
+    if (query.length > 0) {
+      src += '?' + query.join('&');
+    }
+
+    var script = document.createElement('script');
+    script.src = src;
+    script.async = true;
+    document.body.appendChild(script);
+  })();
+</script>
+</body>
+</html>
